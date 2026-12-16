@@ -116,8 +116,7 @@ public class ColorEditBox extends EditBox {
   }
 
   @Override
-  public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY,
-      float partialTicks) {
+  public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics) {
     Minecraft mc = Minecraft.getInstance();
     float textScale = 1;
     int scaledWidth = mc.getWindow().getGuiScaledWidth();
@@ -135,6 +134,6 @@ public class ColorEditBox extends EditBox {
                           (int) ((getY() - (mc.font.lineHeight * textScale) - PADDING) / textScale), 0xffffffff);
     graphics.pose().popMatrix();
 
-    super.extractWidgetRenderState(graphics, mouseX, mouseY, partialTicks);
+    super.extractWidgetRenderState(graphics);
   }
 }

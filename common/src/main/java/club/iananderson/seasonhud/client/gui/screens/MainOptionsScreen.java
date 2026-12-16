@@ -64,8 +64,8 @@ public class MainOptionsScreen extends SeasonHudScreen {
   }
 
   @Override
-  public void extractRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-    super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+  public void extractRenderState(@NonNull GuiGraphicsExtractor graphics) {
+    super.extractRenderState(graphics);
 
     drawHeading(graphics, MINIMAP_SETTINGS, minimapRow);
 

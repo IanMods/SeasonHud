@@ -43,21 +43,20 @@ public class RgbSlider extends BasicSlider {
   }
 
   @Override
-  protected void onDrag(MouseButtonEvent event, double mouseX, double mouseY) {
+  protected void onDrag(@NonNull MouseButtonEvent event, double mouseX, double mouseY) {
     if (enableColor) {
       super.onDrag(event, mouseX, mouseY);
     }
   }
 
   @Override
-  public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY,
-      float partialTick) {
+  public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics) {
     if (!enableColor) {
       this.active = false;
       this.isHovered = false;
     }
 
-    super.extractWidgetRenderState(graphics, mouseX, mouseY, partialTick);
+    super.extractWidgetRenderState(graphics);
   }
 
   @Override

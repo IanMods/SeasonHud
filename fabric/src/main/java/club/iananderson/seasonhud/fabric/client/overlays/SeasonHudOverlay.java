@@ -17,8 +17,8 @@ public class SeasonHudOverlay implements HudElement {
   }
 
   @Override
-  public void extractRenderState(@NonNull GuiGraphicsExtractor graphics, @NonNull DeltaTracker tickCounter) {
-    SeasonHudOverlayCommon.render(graphics, tickCounter);
+  public void extractRenderState(@NonNull GuiGraphicsExtractor graphics) {
+    SeasonHudOverlayCommon.render(graphics);
   }
 
 }

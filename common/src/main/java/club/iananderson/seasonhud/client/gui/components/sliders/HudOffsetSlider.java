@@ -37,9 +37,8 @@ public class HudOffsetSlider extends BasicSlider {
   }
 
   @Override
-  public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY,
-      float partialTick) {
-    super.extractWidgetRenderState(graphics, mouseX, mouseY, partialTick);
+  public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics) {
+    super.extractWidgetRenderState(graphics);
   }
 
   public static class Builder {
@@ -70,7 +69,7 @@ public class HudOffsetSlider extends BasicSlider {
       this.minValue = minValue;
       this.maxValue = maxValue;
       this.defaultValue = defaultValue;
-      this.initial = Mth.clamp(initial, this.minValue, this.maxValue);
+      this.initial = Math.clamp(initial, this.minValue, this.maxValue);
       return this;
     }
 

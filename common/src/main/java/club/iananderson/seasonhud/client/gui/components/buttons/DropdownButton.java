@@ -12,7 +12,7 @@ public class DropdownButton extends Button {
   }
 
   @Override
-  protected void extractContents(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+  protected void extractContents(@NonNull GuiGraphicsExtractor graphics) {
     super.extractDefaultSprite(graphics);
   }
 }

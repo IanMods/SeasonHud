@@ -8,9 +8,9 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.InputEvent;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
-import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.client.gui.VanillaHudLayers;
 
 @EventBusSubscriber(value = Dist.CLIENT, modid = Common.MOD_ID)
 public class ClientEvents {
@@ -24,9 +24,9 @@ public class ClientEvents {
   public static class ModBus {
     // Overlays
     @SubscribeEvent
-    public static void registerGuiOverlays(RegisterGuiLayersEvent event) {
+    public static void registerGuiOverlays(RegisterHudLayersEvent event) {
       SeasonHudOverlay.init();
-      event.registerAbove(VanillaGuiLayers.CAMERA_OVERLAYS, Common.location("seasonhud"),
+      event.registerAbove(VanillaHudLayers.CAMERA_OVERLAYS, Common.location("seasonhud"),
                           SeasonHudOverlay.HUD_INSTANCE);
     }
 

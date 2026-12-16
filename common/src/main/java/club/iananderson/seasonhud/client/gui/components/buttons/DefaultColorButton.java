@@ -47,7 +47,7 @@ public class DefaultColorButton extends Button.Plain {
     int k = 1;
     if (!this.active) {
       k = 0;
-    } else if (this.isHoveredOrFocused()) {
+    } else if (this.isHighlighted()) {
       k = 2;
     }
 
@@ -61,7 +61,7 @@ public class DefaultColorButton extends Button.Plain {
   }
 
   @Override
-  protected void extractContents(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+  protected void extractContents(@NonNull GuiGraphicsExtractor graphics) {
     refresh();
     String boxValue = this.colorEditBox.getValue();
 
@@ -69,7 +69,7 @@ public class DefaultColorButton extends Button.Plain {
       this.active = false;
     }
 
-    super.extractContents(graphics, mouseX, mouseY, partialTicks);
+    super.extractContents(graphics);
   }
 
   private void refresh() {

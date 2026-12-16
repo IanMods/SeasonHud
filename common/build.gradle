@@ -144,12 +144,12 @@ repositories {
 }
 
 dependencies {
-    compileOnly "org.spongepowered:mixin:${project.mixin_version}"
+    compileOnly("net.fabricmc:sponge-mixin:${mixin_version}")
     compileOnly(annotationProcessor "io.github.llamalad7:mixinextras-common:${project.mixin_extras_version}")
 
-    implementation "org.ow2.asm:asm-tree:9.5"
-    implementation "org.ow2.asm:asm-commons:9.5"
-    implementation "org.ow2.asm:asm-util:9.5"
+    implementation "org.ow2.asm:asm-tree:9.11.1"
+    implementation "org.ow2.asm:asm-commons:9.11.1"
+    implementation "org.ow2.asm:asm-util:9.11.1"
 
     // Config Mod
     api "fuzs.forgeconfigapiport:forgeconfigapiport-common-neoforgeapi:${project.forge_config_api_port_version}"

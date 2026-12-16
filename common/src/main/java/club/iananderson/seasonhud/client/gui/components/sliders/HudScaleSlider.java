@@ -31,9 +31,8 @@ public class HudScaleSlider extends BasicSlider {
   }
 
   @Override
-  public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY,
-      float partialTick) {
-    super.extractWidgetRenderState(graphics, mouseX, mouseY, partialTick);
+  public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics) {
+    super.extractWidgetRenderState(graphics);
   }
 
   public static class Builder {

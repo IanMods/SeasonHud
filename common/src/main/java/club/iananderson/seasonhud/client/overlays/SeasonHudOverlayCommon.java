@@ -16,7 +16,7 @@ public class SeasonHudOverlayCommon {
   private SeasonHudOverlayCommon() {
   }
 
-  public static void render(@NonNull GuiGraphicsExtractor graphics, @NonNull DeltaTracker tickCounter) {
+  public static void render(@NonNull GuiGraphicsExtractor graphics) {
     Minecraft mc = Minecraft.getInstance();
 
     if (Common.drawDefaultHud(mc) && Common.vanillaShouldDrawHud(mc) && Calendar.validNeedCalendar(mc.player)

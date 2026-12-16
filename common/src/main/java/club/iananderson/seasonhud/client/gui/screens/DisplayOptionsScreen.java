@@ -157,8 +157,8 @@ public class DisplayOptionsScreen extends SeasonHudScreen {
 
   // TODO: Need to fix Tropical Seasons option not updating in config screen
   @Override
-  public void extractRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-    super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+  public void extractRenderState(@NonNull GuiGraphicsExtractor graphics) {
+    super.extractRenderState(graphics);
     if (this.minecraft == null) {
       return;
     }
@@ -179,9 +179,9 @@ public class DisplayOptionsScreen extends SeasonHudScreen {
     }
 
     if (drawDefaultHud) {
-      hudScaleSlider.visible = true;
-      sliderX.visible = true;
-      sliderY.visible = true;
+      hudScaleSlider.setVisible(true);;
+      sliderX.setVisible(true);
+      sliderY.setVisible(true);
 
       boolean customLocation = (hudLocationButton.getValue() == Location.CUSTOM);
       sliderX.active = customLocation;
@@ -430,7 +430,7 @@ public class DisplayOptionsScreen extends SeasonHudScreen {
         }
       });
       dayLengthBox.setHint(Common.literalText("" + dayLength).withStyle(ChatFormatting.DARK_GRAY));
-      dayLengthBox.visible = Common.clientSideConfig(this.minecraft);
+      dayLengthBox.setVisible(Common.clientSideConfig(this.minecraft));
 
       widgets.add(dayLengthBox);
     }

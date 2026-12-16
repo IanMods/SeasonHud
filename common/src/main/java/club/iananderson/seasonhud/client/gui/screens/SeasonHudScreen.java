@@ -113,7 +113,7 @@ public class SeasonHudScreen extends Screen {
   }
 
   @Override
-  public void extractRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+  public void extractRenderState(@NonNull GuiGraphicsExtractor graphics) {
 
     int titleWidth = this.font.width(this.title);
 
@@ -121,7 +121,7 @@ public class SeasonHudScreen extends Screen {
         new StringWidget(this.width / 2 - titleWidth / 2, TITLE_PADDING, titleWidth, 9, this.title, this.font));
     graphics.centeredText(font, this.getTitle(), this.width / 2, TITLE_PADDING, 16777215);
 
-    super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+    super.extractRenderState(graphics);
   }
 
   @Override

@@ -2,16 +2,21 @@ package club.iananderson.seasonhud.client.gui.components.sliders;
 
 import club.iananderson.seasonhud.Common;
 import com.mojang.blaze3d.platform.InputConstants;
+import com.mojang.blaze3d.platform.cursor.CursorTypes;
 import java.text.DecimalFormat;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractSliderButton;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.input.MouseButtonInfo;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
+import org.jspecify.annotations.NonNull;
 
 public class BasicSlider extends AbstractSliderButton {
   public static final int SLIDER_PADDING = 2;
@@ -81,19 +86,28 @@ public class BasicSlider extends AbstractSliderButton {
     this(x, y, width, height, drawString, initial, minValue, maxValue, defaultValue, 1D, 0, ChatFormatting.WHITE);
   }
 
-  protected double snapToNearest(double value) {
+  private void setFractionalValue(double fractionalValue) {
+    double oldValue = this.value;
+    this.value = this.snapToNearest(fractionalValue);
+    if (!Mth.equal(oldValue, this.value)) {
+      this.applyValue();
+    }
+    this.updateMessage();
+  }
+
+  private double snapToNearest(double value) {
     if (stepSize <= 0D) {
-      return Mth.clamp(value, 0D, 1D);
+      return Math.clamp(value, 0D, 1D);
     }
 
-    value = Mth.lerp(Mth.clamp(value, 0D, 1D), this.minValue, this.maxValue);
+    value = Mth.lerp(Math.clamp(value, 0D, 1D), this.minValue, this.maxValue);
 
     value = (stepSize * Math.round(value / stepSize));
 
     if (this.minValue > this.maxValue) {
-      value = Mth.clamp(value, this.maxValue, this.minValue);
+      value = Math.clamp(value, this.maxValue, this.minValue);
     } else {
-      value = Mth.clamp(value, this.minValue, this.maxValue);
+      value = Math.clamp(value, this.minValue, this.maxValue);
     }
 
     return Mth.map(value, this.minValue, this.maxValue, 0D, 1D);
@@ -104,13 +118,7 @@ public class BasicSlider extends AbstractSliderButton {
   }
 
   public void setValue(double value) {
-    double oldValue = this.value;
-    this.value = this.snapToNearest((value - this.minValue) / (this.maxValue - this.minValue));
-    if (!Mth.equal(oldValue, this.value)) {
-      this.applyValue();
-    }
-
-    this.updateMessage();
+    setFractionalValue((value - this.minValue) / (this.maxValue - this.minValue));
   }
 
   public double getValueDouble() {
@@ -129,26 +137,16 @@ public class BasicSlider extends AbstractSliderButton {
     return this.format.format(this.getValue());
   }
 
-  public void setSliderValue(double value) {
-    double oldValue = this.value;
-    this.value = this.snapToNearest(value);
-    if (!Mth.equal(oldValue, this.value)) {
-      this.applyValue();
-    }
-
-    this.updateMessage();
-  }
-
   @Override
   protected void applyValue() {
   }
 
   private void setValueFromMouse(MouseButtonEvent event) {
-    this.setSliderValue((event.x() - (double) (this.getX() + 4)) / (double) (this.width - 8));
+    this.setFractionalValue((event.x() - (this.getX() + 4)) / (this.width - 8));
   }
 
   @Override
-  protected void onDrag(MouseButtonEvent event, double dragX, double dragY) {
+  protected void onDrag(@NonNull MouseButtonEvent event, double dragX, double dragY) {
     super.onDrag(event, dragX, dragY);
     this.setValueFromMouse(event);
   }
@@ -183,13 +181,13 @@ public class BasicSlider extends AbstractSliderButton {
     boolean left = keyCode == InputConstants.KEY_LEFT;
     boolean right = keyCode == InputConstants.KEY_RIGHT;
     if (left || right) {
-      float f = left
+      float direction = left
                 ? -1F
                 : 1F;
       if (stepSize <= 0D) {
-        this.setSliderValue(this.value + (f / (this.width - 8)));
+        this.setFractionalValue(this.value + (direction / (this.width - 8)));
       } else {
-        this.setValue(this.getValue() + f * this.stepSize);
+        this.setValue(this.getValue() + direction * this.stepSize);
       }
       return true;
     }

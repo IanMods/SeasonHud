@@ -27,8 +27,8 @@ public class MenuButton extends Button.Plain {
   }
 
   @Override
-  protected void extractContents(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-    super.extractContents(graphics, mouseX, mouseY, partialTicks);
+  protected void extractContents(@NonNull GuiGraphicsExtractor graphics) {
+    super.extractContents(graphics);
   }
 
   public enum MenuButtons {
